@@ -7,7 +7,8 @@ conform.setup {
     lsp_format = "fallback",
   },
   formatters_by_ft = {
-    ['_'] = { 'trim_whitespace' },
+    -- 'fallback' would skip the LSP here, since trim_whitespace is always available
+    ['_'] = { 'trim_whitespace', lsp_format = 'first' },
   },
 }
 

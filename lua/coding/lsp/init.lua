@@ -20,11 +20,21 @@ vim.diagnostic.config {
       [vim.diagnostic.severity.INFO] = 'DiagnosticSignInfo',
     },
   },
+  severity_sort = true,
 }
+
+local function jump_to_diagnostic(count)
+  vim.diagnostic.jump {
+    count = count,
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false }
+    end,
+  }
+end
 
 local on_attach = function(client, bufnr)
   local map = function (mode, key, binding, desc)
-    vim.keymap.set(mode, key, binding, { desc = desc, noremap = true, silent = true, buffer = bufnr })
+    vim.keymap.set(mode, key, binding, { desc = desc, noremap = true, silent = true, buf = bufnr })
   end
   map({'n', 'v'}, '<leader>,', vim.lsp.buf.code_action, 'Code Action (LSP)')
   map('n', '<leader>Wa', vim.lsp.buf.add_workspace_folder, 'Add Workspace Folder (LSP)')
@@ -32,8 +42,8 @@ local on_attach = function(client, bufnr)
   map('n', '<leader>F', function() vim.lsp.buf.format { async = true } end, 'Format (LSP)')
   map('n', '<leader>rn', vim.lsp.buf.rename, 'Rename (LSP)')
 
-  map('n', 'gn', function () vim.diagnostic.goto_next() end, 'Next diagnostic')
-  map('n', 'gp', function () vim.diagnostic.goto_prev() end, 'Previous diagnostic')
+  map('n', 'gn', function() jump_to_diagnostic(1) end, 'Next diagnostic')
+  map('n', 'gp', function() jump_to_diagnostic(-1) end, 'Previous diagnostic')
 
   map('n', '<leader>o', function() Snacks.picker.lsp_symbols() end, 'Symbols (LSP)')
   map('n', 'gd', function() Snacks.picker.lsp_definitions() end, 'Definitions (LSP)')
