@@ -18,6 +18,12 @@ vim.api.nvim_create_autocmd('FileType', {
     if vim.treesitter.query.get(lang, 'indents') then
       vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     end
+
+    -- buffers without a fold query keep the global indent folding, diffs their own one
+    if vim.treesitter.query.get(lang, 'folds') and not vim.wo.diff then
+      vim.wo[0][0].foldmethod = 'expr'
+      vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    end
   end,
 })
 

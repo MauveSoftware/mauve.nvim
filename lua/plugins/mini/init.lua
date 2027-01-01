@@ -1,13 +1,13 @@
-require('mini.icons').setup()
+local mini_icons = require('mini.icons')
+mini_icons.setup()
+mini_icons.tweak_lsp_kind()
 
 require('mini.pairs').setup()
 require('mini.statusline').setup()
 
 require('plugins.mini.ai')
 require('plugins.mini.bracketed')
-require('plugins.mini.bufremove')
 require('plugins.mini.clue')
-require('plugins.mini.comment')
 require('plugins.mini.diff')
 require('plugins.mini.git')
 require('plugins.mini.identscope')

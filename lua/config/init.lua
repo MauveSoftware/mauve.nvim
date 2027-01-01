@@ -1,5 +1,6 @@
 require('config.options')
 require('config.keymap')
+require('config.conflict')
 require('config.editorfile')
 require('config.abbrev')
 require('config.marks')

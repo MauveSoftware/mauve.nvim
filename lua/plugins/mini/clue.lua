@@ -33,7 +33,14 @@ miniclue.setup({
   },
 
   clues = {
-    -- Enhance this by adding descriptions for <Leader> mapping groups
+    { mode = 'n', keys = '<Leader>c', desc = '+Conflict' },
+    { mode = 'n', keys = '<Leader>f', desc = '+Find' },
+    { mode = 'x', keys = '<Leader>f', desc = '+Find' },
+    { mode = 'n', keys = '<Leader>g', desc = '+Git' },
+    { mode = 'x', keys = '<Leader>g', desc = '+Git' },
+    { mode = 'n', keys = '<Leader>m', desc = '+Marks' },
+    { mode = 'n', keys = '<Leader>r', desc = '+Refactoring' },
+    { mode = 'n', keys = '<Leader>W', desc = '+Workspace' },
     miniclue.gen_clues.builtin_completion(),
     miniclue.gen_clues.g(),
     miniclue.gen_clues.marks(),

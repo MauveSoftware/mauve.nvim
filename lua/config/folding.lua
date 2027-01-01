@@ -9,4 +9,5 @@ vim.opt.fillchars = {
   foldclose = "",
   fold = " ",
   foldsep = " ",
+  diff = "╱",
 }
